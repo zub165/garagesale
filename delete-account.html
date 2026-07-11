@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Account — GarageSale</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --forest:#2b5a3a; --cream:#f4f2ee; --ink:#1e1e2a; }
+    body { font-family:"DM Sans",system-ui,sans-serif; background:var(--cream); color:var(--ink); line-height:1.65; padding:2rem 1.25rem 4rem; }
+    main { max-width:720px; margin:0 auto; background:#fff; padding:2rem; border-radius:1.25rem; box-shadow:0 12px 40px rgba(0,0,0,0.06); }
+    h1 { color:var(--forest); }
+    h2 { margin-top:1.5rem; color:var(--forest); font-size:1.1rem; }
+    ol { padding-left:1.2rem; }
+    a { color:var(--forest); }
+    .note { background:#eaf1e8; padding:1rem 1.1rem; border-radius:12px; margin:1rem 0; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Delete your GarageSale account</h1>
+  <p class="note"><strong>Preferred method:</strong> use the built-in Delete Account option in the mobile or web app. This clears local data and requests server-side deletion.</p>
+
+  <h2>In the app (recommended)</h2>
+  <ol>
+    <li>Open <strong>GarageSale</strong>.</li>
+    <li>Go to the <strong>Settings</strong> tab.</li>
+    <li>Under <strong>Data &amp; account</strong>, tap <strong>Delete account &amp; data</strong>.</li>
+    <li>Confirm. Your listings and account data are removed from the device and a delete request is sent to the API when online.</li>
+  </ol>
+
+  <h2>Email request</h2>
+  <p>If you cannot open the app, email <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a> from the address associated with your account with subject “GarageSale account deletion”. We process requests within 30 days.</p>
+
+  <h2>What is deleted</h2>
+  <ul>
+    <li>Local listings, preferences (when full wipe), and cached account tokens</li>
+    <li>Server account record via <code>DELETE /api/v1/users/me/</code> when authenticated</li>
+  </ul>
+
+  <p style="margin-top:1.5rem;"><a href="https://zub165.github.io/garagesale/privacy.html">Privacy Policy</a> · <a href="https://zub165.github.io/garagesale/index.html">Home</a></p>
+</main>
+</body>
+</html>
