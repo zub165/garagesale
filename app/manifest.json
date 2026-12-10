@@ -1,11 +1,11 @@
 {
-    "name": "garage_sale",
-    "short_name": "garage_sale",
+    "name": "GarageSale",
+    "short_name": "GarageSale",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F5C518",
+    "theme_color": "#2B5A3A",
+    "description": "Buy, sell, or swap — right in your neighbourhood.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
