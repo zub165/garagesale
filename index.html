@@ -3,27 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GarageSale — local peer-to-peer marketplace</title>
-  <meta name="description" content="Buy, sell, or swap pre-loved items in your neighbourhood. Zero fees.">
+  <title>GarageSale — buy, sell, or swap locally</title>
+  <meta name="description" content="GarageSale is a friendly local marketplace for second-hand goods. Buy, sell, or swap in your neighbourhood — zero listing fees.">
+  <meta name="theme-color" content="#1F7A4D">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --forest: #2b5a3a;
-      --forest-dark: #1d3e2a;
-      --cream: #f4f2ee;
-      --sage: #e3ece2;
-      --ink: #1e1e2a;
+      --forest: #1F7A4D;
+      --forest-dark: #14532D;
+      --mint: #F4FBF5;
+      --mint-2: #E7F6EC;
+      --sun: #F7C948;
+      --coral: #FF6B6B;
+      --sky: #4EA8DE;
+      --rose: #F7A8B8;
+      --ink: #17251D;
+      --muted: #4C6155;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: "DM Sans", system-ui, sans-serif;
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(ellipse 80% 50% at 10% 0%, #d9e8d8 0%, transparent 55%),
-        radial-gradient(ellipse 60% 40% at 90% 10%, #c5d9c8 0%, transparent 50%),
-        var(--cream);
+        radial-gradient(ellipse 70% 50% at 8% 0%, rgba(247,201,72,0.28) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 45% at 95% 8%, rgba(78,168,222,0.22) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 55% at 50% 100%, rgba(45,190,106,0.18) 0%, transparent 60%),
+        var(--mint);
       min-height: 100vh;
     }
     a { color: var(--forest); }
@@ -31,7 +39,7 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 2rem 1.25rem 4rem;
+      padding: 2.5rem 1.25rem 4rem;
       position: relative;
       overflow: hidden;
     }
@@ -39,14 +47,15 @@
       content: "";
       position: absolute;
       inset: 0;
-      background:
-        linear-gradient(160deg, rgba(43,90,58,0.12), transparent 45%),
-        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232b5a3a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-image: radial-gradient(rgba(31,122,77,0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
       pointer-events: none;
     }
     .hero-inner {
       position: relative;
-      max-width: 720px;
+      max-width: 760px;
       text-align: center;
       animation: rise 0.9s ease-out both;
     }
@@ -54,37 +63,85 @@
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: none; }
     }
-    .brand {
-      font-family: Fraunces, Georgia, serif;
-      font-size: clamp(2.8rem, 8vw, 4.5rem);
-      font-weight: 700;
-      color: var(--forest-dark);
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-    }
-    .brand span {
-      display: inline-block;
-      animation: pop 0.6s 0.2s ease-out both;
-    }
     @keyframes pop {
       from { opacity: 0; transform: scale(0.92); }
       to { opacity: 1; transform: none; }
     }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(31,122,77,0.16);
+      color: var(--forest-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(20,83,45,0.08);
+      animation: rise 0.8s 0.1s ease-out both;
+    }
+    .badge .dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 0 4px rgba(255,107,107,0.18);
+    }
+    .brand {
+      margin-top: 1.25rem;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2.9rem, 9vw, 5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      color: var(--forest-dark);
+      animation: pop 0.7s 0.15s ease-out both;
+    }
+    .brand em {
+      font-style: normal;
+      color: var(--forest);
+    }
     h1.lead {
-      margin-top: 1rem;
-      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      margin: 1rem auto 0;
+      max-width: 30ch;
+      font-size: clamp(1.15rem, 2.6vw, 1.5rem);
       font-weight: 500;
-      color: #2d3f32;
-      max-width: 28ch;
-      margin-left: auto;
-      margin-right: auto;
-      animation: rise 0.9s 0.15s ease-out both;
+      color: #2B4134;
+      animation: rise 0.9s 0.2s ease-out both;
     }
     .sub {
-      margin-top: 0.75rem;
-      color: #4a5a4c;
+      margin: 0.8rem auto 0;
+      max-width: 46ch;
+      color: var(--muted);
       font-size: 1.05rem;
-      animation: rise 0.9s 0.25s ease-out both;
+      animation: rise 0.9s 0.3s ease-out both;
+    }
+    .pills {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      animation: rise 0.9s 0.35s ease-out both;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #23372A;
+      background: #fff;
+      border: 1px solid rgba(31,122,77,0.12);
+      box-shadow: 0 4px 12px rgba(20,83,45,0.06);
+    }
+    .pill .swatch {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
     }
     .cta {
       margin-top: 2rem;
@@ -92,76 +149,163 @@
       flex-wrap: wrap;
       gap: 0.75rem;
       justify-content: center;
-      animation: rise 0.9s 0.35s ease-out both;
+      animation: rise 0.9s 0.4s ease-out both;
     }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.85rem 1.5rem;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.6rem;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
     }
     .btn:hover { transform: translateY(-2px); }
     .btn-primary {
-      background: var(--forest);
+      background: linear-gradient(135deg, #1F7A4D 0%, #2DBE6A 100%);
       color: #fff;
-      box-shadow: 0 8px 20px rgba(43,90,58,0.25);
+      box-shadow: 0 12px 26px rgba(31,122,77,0.28);
     }
+    .btn-primary:hover { box-shadow: 0 16px 32px rgba(31,122,77,0.34); }
     .btn-ghost {
-      background: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.85);
       color: var(--forest-dark);
-      border: 1.5px solid #c5d2c4;
+      border: 1.5px solid rgba(31,122,77,0.18);
     }
+    .stats {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      animation: rise 0.9s 0.45s ease-out both;
+    }
+    .stat strong { color: var(--forest-dark); }
     .visual {
-      margin-top: 3rem;
-      width: min(100%, 640px);
+      margin: 3rem auto 0;
+      width: min(100%, 680px);
       aspect-ratio: 16/9;
-      border-radius: 1.5rem;
+      border-radius: 1.75rem;
       background:
-        linear-gradient(135deg, #2b5a3a 0%, #3d6b4f 40%, #8fbc9a 100%);
-      box-shadow: 0 30px 60px -20px rgba(29,61,38,0.45);
+        linear-gradient(135deg, #14532D 0%, #1F7A4D 38%, #2DBE6A 72%, #A7E8C3 100%);
+      box-shadow: 0 34px 70px -24px rgba(20,83,45,0.5);
       position: relative;
       overflow: hidden;
-      animation: rise 1s 0.4s ease-out both;
+      animation: rise 1s 0.5s ease-out both;
+    }
+    .visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(135deg, #000 0%, transparent 75%);
+      -webkit-mask-image: linear-gradient(135deg, #000 0%, transparent 75%);
+    }
+    .bubble {
+      position: absolute;
+      padding: 0.55rem 0.8rem;
+      border-radius: 0.85rem;
+      background: rgba(255,255,255,0.92);
+      color: #1B3326;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(9,38,22,0.22);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      animation: float 5s ease-in-out infinite;
+    }
+    .bubble .swatch {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+    }
+    .bubble.one { top: 16%; left: 8%; animation-delay: 0s; }
+    .bubble.two { top: 30%; right: 7%; animation-delay: 1.2s; }
+    .bubble.three { bottom: 26%; left: 14%; animation-delay: 2.1s; }
+    .bubble.four { bottom: 14%; right: 12%; animation-delay: 0.7s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
     }
     .visual::after {
-      content: "Neighbourhood finds · zero fees";
+      content: "Buy · Sell · Swap — right around the corner";
       position: absolute;
       inset: auto 1.5rem 1.5rem 1.5rem;
       color: #fff;
       font-family: Fraunces, Georgia, serif;
-      font-size: 1.35rem;
-      font-weight: 600;
+      font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+      font-weight: 700;
+      text-shadow: 0 2px 12px rgba(9,38,22,0.35);
     }
     footer {
       text-align: center;
       padding: 2rem 1rem 3rem;
-      color: #4a5a4c;
+      color: var(--muted);
       font-size: 0.9rem;
     }
-    footer a { margin: 0 0.5rem; }
+    footer a {
+      margin: 0 0.5rem;
+      color: var(--forest-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 520px) {
+      .bubble.one { left: 5%; }
+      .bubble.two { right: 4%; }
+      .bubble.three { left: 6%; }
+      .bubble.four { right: 5%; }
+      .visual::after { inset: auto 1rem 1rem 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
   <section class="hero">
     <div class="hero-inner">
-      <p class="brand"><span>GarageSale</span></p>
+      <div class="badge"><span class="dot"></span> Live in your neighbourhood</div>
+      <p class="brand">Garage<em>Sale</em></p>
       <h1 class="lead">Buy, sell, or swap — right in your neighbourhood.</h1>
-      <p class="sub">Peer-to-peer marketplace for pre-loved goods. No listing fees, no commissions.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="https://zub165.github.io/garagesale/app/">Open web app</a>
-        <a class="btn btn-ghost" href="https://zub165.github.io/garagesale/support.html">Get the apps</a>
+      <p class="sub">A friendly local marketplace for pre-loved goods. No listing fees, no commissions, and buyers contact you through in-app chat.</p>
+      <div class="pills" aria-label="Popular categories">
+        <span class="pill"><span class="swatch" style="background:#F7C948"></span>Furniture</span>
+        <span class="pill"><span class="swatch" style="background:#4EA8DE"></span>Electronics</span>
+        <span class="pill"><span class="swatch" style="background:#F7A8B8"></span>Fashion</span>
+        <span class="pill"><span class="swatch" style="background:#FF6B6B"></span>Kids</span>
+        <span class="pill"><span class="swatch" style="background:#2DBE6A"></span>Garden</span>
+        <span class="pill"><span class="swatch" style="background:#9B8AFB"></span>Free</span>
       </div>
-      <div class="visual" role="img" aria-label="GarageSale neighbourhood marketplace"></div>
+      <div class="cta">
+        <a class="btn btn-primary" href="app/">Open the web app</a>
+        <a class="btn btn-ghost" href="support.html">Get the apps</a>
+      </div>
+      <div class="stats">
+        <span class="stat"><strong>0%</strong> listing fees</span>
+        <span class="stat"><strong>Local</strong> pickup</span>
+        <span class="stat"><strong>Chat</strong> built in</span>
+      </div>
+      <div class="visual" role="img" aria-label="Colourful neighbourhood marketplace listings">
+        <span class="bubble one"><span class="swatch" style="background:#F7C948"></span>Sofa · $40</span>
+        <span class="bubble two"><span class="swatch" style="background:#4EA8DE"></span>Bike · $75</span>
+        <span class="bubble three"><span class="swatch" style="background:#2DBE6A"></span>Plant · Free</span>
+        <span class="bubble four"><span class="swatch" style="background:#F7A8B8"></span>Jacket · $15</span>
+      </div>
     </div>
   </section>
   <footer>
-    <a href="https://zub165.github.io/garagesale/privacy.html">Privacy</a>
-    <a href="https://zub165.github.io/garagesale/delete-account.html">Delete account</a>
-    <a href="https://zub165.github.io/garagesale/support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="delete-account.html">Delete account</a>
+    <a href="support.html">Support</a>
     <p style="margin-top:0.8rem;">© 2026 GarageSale · contact zub165@yahoo.com</p>
   </footer>
 </body>
