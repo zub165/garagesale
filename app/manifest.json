@@ -1,12 +1,15 @@
 {
-    "name": "GarageSale",
+    "name": "GarageSale — Local Marketplace",
     "short_name": "GarageSale",
     "start_url": ".",
+    "scope": ".",
     "display": "standalone",
-    "background_color": "#F5C518",
-    "theme_color": "#2B5A3A",
+    "background_color": "#F4FBF5",
+    "theme_color": "#1F7A4D",
     "description": "Buy, sell, or swap — right in your neighbourhood.",
-    "orientation": "portrait-primary",
+    "orientation": "any",
+    "lang": "en",
+    "categories": ["shopping", "lifestyle"],
     "prefer_related_applications": false,
     "icons": [
         {
